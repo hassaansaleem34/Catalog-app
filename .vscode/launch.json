@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "flutter_catalog_1",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/pages/main.dart"
+        },
+        {
+            "name": "flutter_catalog_1 (profile mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile",
+            "program": "lib/pages/main.dart"
+        },
+        {
+            "name": "flutter_catalog_1 (release mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release",
+            "program": "lib/pages/main.dart"
+        }
+    ]
+}

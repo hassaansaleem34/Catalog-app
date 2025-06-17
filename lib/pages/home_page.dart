@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 class homepage extends StatelessWidget {
-  final int days = 30;
+  final int days = 90;
+
+  const homepage({super.key});
 
   @override
   Widget build(BuildContext context) {
