@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_catalog_1/login_page.dart';
 import 'package:flutter_catalog_1/pages/home_page.dart';
+import 'package:flutter_catalog_1/pages/routes.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 void main() {
@@ -21,7 +22,7 @@ class MyAPP extends StatelessWidget {
       initialRoute: "/",
       routes: {
         "/": (context) => LoginPage(),
-        "/login": (context) => homepage(),
+        Myroutes.homeroute: (context) => homepage(),
       },
     );
   }
