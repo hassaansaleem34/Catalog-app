@@ -13,93 +13,127 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   String name = "";
   bool chng = false;
+  final _formkey = GlobalKey<FormState>();
+  movetohome(BuildContext context) async {
+    if (_formkey.currentState?.validate() ?? false) {
+      setState(() {
+        chng = true;
+      });
+      await Future.delayed(Duration(seconds: 1));
+      await Navigator.pushNamed(context, Myroutes.homeroute);
+      setState(() {
+        chng = false;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Material(
       color: Colors.white,
       child: Center(
         child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Image.asset("ha/ga/login.png", fit: BoxFit.cover, height: 300),
-              SizedBox(height: 20.0),
-              Text(
-                "welcome my page $name",
-                style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold),
-              ),
-              SizedBox(height: 20.0),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 16.0,
-                  horizontal: 32.0,
-                ),
-                child: Column(
-                  children: <Widget>[
-                    TextFormField(
-                      decoration: InputDecoration(
-                        hintText: "enter usename",
-                        labelText: "username",
-                      ),
-                      onChanged: (value) {
-                        name = value;
-                        setState(() {});
-                      },
+          child: Form(
+            child: Form(
+              key: _formkey,
+              child: Column(
+                children: [
+                  Image.asset(
+                    "ha/ga/login.png",
+                    fit: BoxFit.cover,
+                    height: 300,
+                  ),
+                  SizedBox(height: 20.0),
+                  Text(
+                    "welcome my page $name",
+                    style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 20.0),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 16.0,
+                      horizontal: 32.0,
                     ),
-                    TextFormField(
-                      obscureText: true,
-                      decoration: InputDecoration(
-                        hintText: "password",
-                        labelText: "enter password",
-                      ),
-                    ),
-                    SizedBox(height: 20.0),
-                    // ElevatedButton(
-                    //   child: Text("login"),
-                    //   style: TextButton.styleFrom(minimumSize: Size(150, 40)),
-                    //   onPressed: () {
-                    //     Navigator.pushNamed(context, Myroutes.homeroute);
-                    //   },
-                    // ),
-                    InkWell(
-                      splashColor: Colors.amber,
-                      onTap: () async {
-                        setState(() {
-                          chng = true;
-                        });
+                    child: Column(
+                      children: <Widget>[
+                        TextFormField(
+                          decoration: InputDecoration(
+                            hintText: "enter usename",
+                            labelText: "username",
+                          ),
 
-                        await Future.delayed(Duration(seconds: 1));
-                        Navigator.popAndPushNamed(context, Myroutes.homeroute);
-                      },
-                      child: AnimatedContainer(
-                        duration: Duration(seconds: 1),
-                        width: chng ? 50 : 100,
-                        height: 50,
+                          validator: (value) {
+                            if (value?.isEmpty ?? true) {
+                              return "username not empty";
+                            }
 
-                        alignment: Alignment.center,
+                            return null;
+                          },
 
-                        child: chng
-                            ? Icon(Icons.done, color: Colors.amber)
-                            : Text(
-                                "login",
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.white,
-                                ),
-                              ),
-                        decoration: BoxDecoration(
-                          color: Colors.deepPurple,
-
-                          // shape: chng? BoxShape.circle
-                          // // : BoxShape.rectangle
-                          borderRadius: BorderRadius.circular(chng ? 20 : 8),
+                          onChanged: (value) {
+                            name = value;
+                            setState(() {});
+                          },
                         ),
-                      ),
+                        TextFormField(
+                          obscureText: true,
+                          decoration: InputDecoration(
+                            hintText: "password",
+                            labelText: "enter password",
+                          ),
+                          validator: (value) {
+                            if (value?.isEmpty ?? true) {
+                              return "please enter password";
+                            } else if (value == null || value.length < 6) {
+                              return "password should be 6 char";
+                            }
+                            return null;
+                          },
+                        ),
+                        SizedBox(height: 20.0),
+                        // ElevatedButton(
+                        //   child: Text("login"),
+                        //   style: TextButton.styleFrom(minimumSize: Size(150, 40)),
+                        //   onPressed: () {
+                        //     Navigator.pushNamed(context, Myroutes.homeroute);
+                        //   },
+                        // ),
+                        Material(
+                          color: Colors.deepPurple,
+                          borderRadius: BorderRadius.circular(chng ? 20 : 8),
+                          child: InkWell(
+                            splashColor: Colors.white,
+                            onTap: () => movetohome(context),
+
+                            child: AnimatedContainer(
+                              duration: Duration(seconds: 1),
+                              width: chng ? 50 : 100,
+                              height: 50,
+
+                              alignment: Alignment.center,
+
+                              child: chng
+                                  ? Icon(Icons.done, color: Colors.amber)
+                                  : Text(
+                                      "login",
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+
+                              // shape: chng? BoxShape.circle
+                              // // : BoxShape.rectangle
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
