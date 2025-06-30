@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_catalog_1/widgets/drawer.dart';
 
 class homepage extends StatelessWidget {
   final int days = 90;
@@ -10,7 +11,7 @@ class homepage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text("catalog app")),
       body: Center(child: Container(child: Text("welcome $days my $days dev"))),
-      drawer: Drawer(),
+      drawer: mydrawer(),
     );
   }
 }
