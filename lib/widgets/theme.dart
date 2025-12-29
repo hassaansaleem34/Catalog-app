@@ -4,9 +4,9 @@ import 'package:google_fonts/google_fonts.dart';
 class MyTheme {
   static ThemeData Lighttheme(BuildContext context) => ThemeData(
     primarySwatch: Colors.deepPurple,
-    fontFamily: GoogleFonts.lato().fontFamily,
+    fontFamily: GoogleFonts.poppins().fontFamily,
     appBarTheme: AppBarTheme(
-      color: Colors.white,
+      backgroundColor: Colors.white,
       iconTheme: IconThemeData(color: Colors.black),
     ),
     textTheme: Theme.of(context).textTheme,
@@ -14,4 +14,10 @@ class MyTheme {
 
   static ThemeData darkTheme(BuildContext context) =>
       ThemeData(brightness: Brightness.dark);
+
+  static Color creamwhite = Colors.yellow;
+
+  static Color darkblue = Colors.orange;
+  static Color purple = Colors.deepPurple;
+  static Color blue = Colors.blue;
 }

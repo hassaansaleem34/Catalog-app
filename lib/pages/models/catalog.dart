@@ -1,14 +1,5 @@
 class view {
-  static final product = [
-    item(
-      id: 1,
-      name: "iPhone X Max",
-      desc: "Apple iPhone X Max 64GB - Face ID supported",
-      price: 899,
-      color: "black", // Black
-      image: "ha/ga/6009875cv12d.jpg",
-    ),
-  ];
+  static List<item> product = [];
 }
 
 class item {
@@ -27,4 +18,23 @@ class item {
     required this.color,
     required this.image,
   });
+
+  factory item.fromMap(Map<String, dynamic> map) {
+    return item(
+      id: map["id"],
+      name: map["name"],
+      desc: map["desc"],
+      price: map["price"],
+      image: map["image"],
+      color: map["color"],
+    );
+  }
+  toMap() => {
+    "id": id,
+    "name": name,
+    "desc": desc,
+    "price": price,
+    "image": image,
+    "color": color,
+  };
 }

@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "name": "Playstation 5",
+    "desc": "Sony Playstation 5th generation console",
+    "price": 500,
+    "color": "#544ee4",
+    "image": "https://images.pexels.com/photos/7247508/pexels-photo-7247508.jpeg"
+
+  },
+  {
+    "id": 2,
+    "name": "Airpods Pro",
+    "desc": "Apple AirPods Pro with noise cancellation",
+    "price": 249,
+    "color": "#ffffff",
+    "image": "https://images.pexels.com/photos/374019/pexels-photo-374019.jpeg"
+  },
+  {
+    "id": 3,
+    "name": "iPad Pro",
+    "desc": "Apple iPad Pro 11-inch (2021)",
+    "price": 799,
+    "color": "#f73984",
+    "image": "https://images.pexels.com/photos/5082579/pexels-photo-5082579.jpeg"
+  },
+  {
+    "id": 4,
+    "name": "iPhone X Max",
+    "desc": "Apple iPhone X Max with Face ID",
+    "price": 899,
+    "color": "#000000",
+    "image": "https://images.pexels.com/photos/4042800/pexels-photo-4042800.jpeg"
+  },
+  {
+    "id": 5,
+    "name": "Samsung Galaxy S21",
+    "desc": "Samsung Galaxy S21 Ultra with AMOLED display",
+    "price": 850,
+    "color": "#123456",
+    "image": "https://images.pexels.com/photos/4042801/pexels-photo-4042801.jpeg"
+  },
+  {
+    "id": 6,
+    "name": "Dell XPS 13",
+    "desc": "13-inch Dell XPS with Intel i7 processor",
+    "price": 1200,
+    "color": "#aaaaaa",
+    "image": "https://images.pexels.com/photos/18105/pexels-photo.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Apple Watch Series 7",
+    "desc": "Apple smartwatch with health tracking",
+    "price": 399,
+    "color": "#00ffcc",
+    "image": "https://images.unsplash.com/photo-1624096104992-9b4fa3a279dd?q=80&w=702&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+
+  },
+  {
+    "id": 8,
+    "name": "Logitech MX Master 3",
+    "desc": "Ergonomic wireless mouse for productivity",
+    "price": 99,
+    "color": "#333333",
+    "image": "https://images.unsplash.com/photo-1697205784398-bb453b1b16d1?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+  }
+]

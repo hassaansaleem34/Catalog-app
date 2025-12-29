@@ -45,7 +45,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                   SizedBox(height: 20.0),
                   Text(
-                    "welcome my page $name",
+                    "welcome my page ",
                     style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 20.0),
@@ -60,6 +60,9 @@ class _LoginPageState extends State<LoginPage> {
                           decoration: InputDecoration(
                             hintText: "enter usename",
                             labelText: "username",
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
                           ),
 
                           validator: (value) {
@@ -75,11 +78,15 @@ class _LoginPageState extends State<LoginPage> {
                             setState(() {});
                           },
                         ),
+                        SizedBox(height: 20),
                         TextFormField(
                           obscureText: true,
                           decoration: InputDecoration(
                             hintText: "password",
                             labelText: "enter password",
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
                           ),
                           validator: (value) {
                             if (value?.isEmpty ?? true) {
@@ -102,7 +109,7 @@ class _LoginPageState extends State<LoginPage> {
                           color: Colors.deepPurple,
                           borderRadius: BorderRadius.circular(chng ? 20 : 8),
                           child: InkWell(
-                            splashColor: Colors.white,
+                            splashColor: const Color.fromRGBO(255, 255, 255, 1),
                             onTap: () => movetohome(context),
 
                             child: AnimatedContainer(
